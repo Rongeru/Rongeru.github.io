@@ -5,133 +5,559 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Ranger Portfolio</title>
-        <link  rel="stylesheet" href="styles.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+        <link rel="stylesheet" href="styles.css">
         <script src="https://kit.fontawesome.com/dc36592efc.js" crossorigin="anonymous"></script>
     </head>
     <body>
-        <div id="header">
-            <div class="container">
-                <nav>
-                    <img src="images/Ranger-logos_white.png" class="logo" alt="">
-                    <ul>
-                        <li><i class="fa-solid fa-address-card" id="icon"></i><a href="#about-me">About</a></li>
-                        <li><i class="fa-solid fa-briefcase" id ="icon"></i><a href="#">Portfolio</a></li>
-                        <li><i class="fa-solid fa-address-book" id="icon"></i><a href="#">Contact</a></li>
+        <a href="#main" class="skip-link">Skip to content</a>
+
+        <!-- Side rail: only shown on wide monitors (see styles.css) -->
+        <nav class="side-rail" aria-label="Quick links">
+            <img src="images/Ranger-mark.png" class="rail-mark" alt="">
+            <ul class="rail-group">
+                <li><a href="#header" class="rail-link" data-rail="home">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i><span class="rail-label">Home</span></a></li>
+                <li><a href="#about-me" class="rail-link" data-tab="tab-about">
+                    <i class="fa-solid fa-address-card" aria-hidden="true"></i><span class="rail-label">About</span></a></li>
+                <li><a href="#about-me" class="rail-link" data-tab="tab-skills">
+                    <i class="fa-solid fa-network-wired" aria-hidden="true"></i><span class="rail-label">Skills</span></a></li>
+                <li><a href="#about-me" class="rail-link" data-tab="tab-experience">
+                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i><span class="rail-label">Experience</span></a></li>
+                <li><a href="#about-me" class="rail-link" data-tab="tab-education">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span class="rail-label">Education</span></a></li>
+                <li><a href="#contact-form" class="rail-link" data-rail="contact">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i><span class="rail-label">Contact</span></a></li>
+            </ul>
+            <ul class="rail-group rail-group-social">
+                <li><a href="https://www.linkedin.com/in/joshua-winter-26601121b/" class="rail-link" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i><span class="rail-label">LinkedIn <span class="visually-hidden">(opens in a new tab)</span></span></a></li>
+                <li><a href="https://github.com/Rongeru" class="rail-link" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i><span class="rail-label">GitHub <span class="visually-hidden">(opens in a new tab)</span></span></a></li>            </ul>
+        </nav>
+
+        <header id="header" class="hero">
+            <!-- animated network diagram, drawn by the script at the bottom -->
+            <canvas class="hero-network" aria-hidden="true"></canvas>
+
+            <div class="hero-inner">
+                <img src="images/Ranger-logo-cropped.png" class="logo" alt="Ranger logo">
+
+                <div class="hero-body">
+                <div class="hero-content">
+                    <span class="hero-badge">Now Showing</span>
+                    <h1>Hi, I'm <span>Josh</span></h1>
+                    <p class="hero-role">Junior Network Support Engineer</p>
+                    <ul class="hero-meta" aria-label="Highlights">
+                        <li>Wales</li>
+                        <li>Networking</li>
+                        <li>VoIP</li>
                     </ul>
-                </nav>
-                <div class="header-text">
-                    <p>Student Full-Stack Developer</p>
-                    <h1> Hi, I'm <span>Josh</span></h1>
-                </div>
-            </div>
-        </div>
-            <!--About Me-->
-        <div id="about">
-            <div class="container">
-                <div class="row row-center">
-                    <div class="resume">
-                        <p>My Resume</p>
-                        <a href="images/Resume.docx" download id="dowload-link">
-                            Download
-                        <i class="fa-solid fa-download" style="color: #ffffff;"></i>
-                        </a> 
-                        <a href="https://www.linkedin.com/in/joshua-winter-26601121b/" target="_blank" id="LinkedIn">
-                            LinkedIn
-                        <i class="fa-brands fa-linkedin" style="color: #ffffff;"></i>
+                    <p class="hero-tagline">Keeping networks connected, secure and running smoothly.</p>
+                    <div class="hero-actions">
+                        <a href="#about-me" class="hero-btn hero-btn-primary" data-tab="tab-experience">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i>View Experience
                         </a>
-                        <!--suppress XmlDuplicatedId -->
-                        <a href="https://github.com/Rongeru" target="_blank" id="LinkedIn">
-                            GitHub
-                        <i class="fa-brands fa-github" style="color: #ffffff;"></i>
+                        <a href="#about-me" class="hero-btn hero-btn-secondary" data-tab="tab-about">
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>About Me
                         </a>
                     </div>
-                    <div class="about-col-2" id="about-me">
-                        <h1 class="sub-title">About Me</h1>
-                        <p class="about-me-section">Hello and welcome to my website. I am Josh and I’m currently teaching myself to become a Full-Stack developer.</p>
-                        <p> I come from Wales, and I’ve been interested in computing, science and technology since I can remember.</p>
-                        <p>This website will be used to mess around display anything that I’ve made;</p>
-                        <p>You can find my contact information as well as my Resume/CV to the side of this section!</p>
-                        <h1 class="sub-title-2">Thank you, Josh!</h1>
-
-                        <div class="tab-titles">
-                            <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                            <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                            <p class="tab-links" onclick="opentab('education')">Education</p>
-                        </div>
-                        <!-- SKILL -->
-                        <div class="tab-contents active-tab" id="skills">
-                            <ul>
-                                <li><span>SIP/VoIP</span>Experience in troubleshooting and adminstrating systems<br></li>
-                                <li><span>Web Development</span><br>Using HTML to create web pages</li>
-                                <li><span>General Work</span><br>Working in high stress enviroments, </li>
-                            </ul>
-                        </div>
-                        <!-- EXPERIENCE -->
-                        <div class="tab-contents" id="experience">
-                            <ul>
-                                li><span>2024-Current</span><br>Unified Communication Engineer</li>
-                                <li><span>2023 - 2024</span><br>Personal Projects - Portfolio, ToDo List</li>
-                                <li><span>2021-2022</span><br>IT Assistant - Dealing with hardware/troubleshooting issues</li>
-                            </ul>
-                        </div>
-                        <!-- EDUCATION -->
-                        <div class="tab-contents" id="education">
-                            <ul>
-                                <li><span>2023</span><br>Responsive Web Design Certification - freeCodeCamp</li>
-                                <li><span>2017 - 2019</span><br>BTEC IT and Software Level 3 - Cardiff and Vale College</li>
-                                <li><span>2021-2023</span><br>Azure Domain/Networking Course - Microsoft </li>
-                            </ul>
-                        </div>
-                    </div> 
                 </div>
+
+                <!-- Terminal-style contact form (delivered by Formspree; see script at the bottom) -->
+                <section class="hero-terminal" id="contact-form" aria-labelledby="contact-heading">
+                    <div class="terminal-bar" aria-hidden="true">
+                        <span class="terminal-dot"></span>
+                        <span class="terminal-dot"></span>
+                        <span class="terminal-dot"></span>
+                        <span class="terminal-title">josh@ranger: ~/contact</span>
+                    </div>
+                    <div class="terminal-body">
+                        <p class="terminal-line" aria-hidden="true"><span class="terminal-prompt">$ </span><span class="terminal-cmd" id="terminal-intro">./contact.sh</span></p>
+                        <h2 class="terminal-line terminal-out" id="contact-heading">Send me a message and I'll reply by email.</h2>
+
+                        <form class="terminal-form" action="https://formspree.io/f/mrpqvbvq" method="POST">
+                            <div class="terminal-field">
+                                <label for="cf-name">name&gt;</label>
+                                <input id="cf-name" name="name" type="text" autocomplete="name" required>
+                            </div>
+                            <div class="terminal-field">
+                                <label for="cf-email">email&gt;</label>
+                                <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                            </div>
+                            <div class="terminal-field terminal-field-message">
+                                <label for="cf-message">message&gt;</label>
+                                <textarea id="cf-message" name="message" rows="4" required></textarea>
+                            </div>
+
+                            <!-- spam trap: real visitors never see or fill this -->
+                            <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+                            <input type="hidden" name="_subject" value="New message from your portfolio">
+
+                            <button type="submit" class="terminal-submit">
+                                <span aria-hidden="true">$</span> send <span aria-hidden="true">&#9166;</span>
+                            </button>
+                        </form>
+
+                        <div class="terminal-status" role="status" aria-live="polite"></div>
+                    </div>
+                </section>
                 </div>
             </div>
-        <div id="portfolio">
-        <div class="container">
-            <h1 class="sub-title">My Work</h1>
-<!--            <div class="work-list">-->
-<!--                <div class="work-1">-->
-<!--                    <img src="images/image.png" alt="">-->
-<!--                    <div class="layer-1">-->
-<!--                        <h3>Nutritional info</h3>-->
-<!--                        <p>A learning project I made using CSS</p>-->
-<!--                        <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="work">-->
-<!--                    <img src="images/placeholder.jpeg" alt="">-->
-<!--                    <div class="layer">-->
-<!--                        <h3>Placeholder Image</h3>-->
-<!--                        <p>A placeholder for when I complete more work!</p>-->
-<!--                        <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="work">-->
-<!--                    <img src="images/placeholder.jpeg" alt="">-->
-<!--                    <div class="layer">-->
-<!--                        <h3>Placeholder Image</h3>-->
-<!--                        <p>A placeholder for when I complete more work!</p>-->
-<!--                        <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>-->
-<!--                    </div>-->
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Scripts for tab links #about-me -->
-    <script>
-        var tablinks = document.getElementsByClassName("tab-links")
-        var tabcontents = document.getElementsByClassName("tab-contents")
+        </header>
 
-        function opentab(tabname){
-            for(tablink of tablinks){
-                tablink.classList.remove("active-link")
+        <main id="main">
+            <!--About Me-->
+            <section id="about">
+                <div class="container">
+                    <div class="row row-center">
+                        <div class="resume" id="contact">
+                            <h2>Find Me</h2>
+                            <a href="#contact-form" data-rail="contact">
+                                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                Message Me
+                            </a>
+                            <a href="https://www.linkedin.com/in/joshua-winter-26601121b/" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                                LinkedIn
+                                <span class="visually-hidden">(opens in a new tab)</span>
+                            </a>
+                            <a href="https://github.com/Rongeru" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                GitHub
+                                <span class="visually-hidden">(opens in a new tab)</span>
+                            </a>
+                        </div>
+                        <div class="about-col-2" id="about-me">
+                            <h2 class="sub-title">About Me</h2>
+
+                            <div class="tab-titles" role="tablist" aria-label="About me">
+                                <button class="tab-links active-link" role="tab" id="tab-about" aria-controls="about-panel" aria-selected="true">
+                                    <i class="fa-solid fa-address-card" aria-hidden="true"></i>About
+                                </button>
+                                <button class="tab-links" role="tab" id="tab-skills" aria-controls="skills" aria-selected="false" tabindex="-1">
+                                    <i class="fa-solid fa-network-wired" aria-hidden="true"></i>Skills
+                                </button>
+                                <button class="tab-links" role="tab" id="tab-experience" aria-controls="experience" aria-selected="false" tabindex="-1">
+                                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i>Experience
+                                </button>
+                                <button class="tab-links" role="tab" id="tab-education" aria-controls="education" aria-selected="false" tabindex="-1">
+                                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Education
+                                </button>
+                            </div>
+                            <!-- ABOUT -->
+                            <div class="tab-contents active-tab" id="about-panel" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
+                                <div class="about-body">
+                                    <p>Hello and welcome to my website. I’m Josh, a Junior Network Support Engineer helping keep networks connected, secure and running smoothly.</p>
+                                    <p>I’ve spent the last few years across service desk, unified communications and support engineering roles: troubleshooting SIP/VoIP for partners and clients at Sipcom, supporting a CRM platform at agentOS, and setting up network and AV kit for charity conferences. It all started as an IT Assistant at Chapter Arts Centre, looking after the network and building a Linux-based digital signage system.</p>
+                                    <p>I come from Wales, speak English and Welsh fluently, and I’ve been interested in computing, science and technology since I can remember. I still build web projects in my spare time, and this site is where I show them off.</p>
+                                    <p>Want to get in touch? Use the contact form at the top of the page, or find me on LinkedIn and GitHub.</p>
+                                    <p class="sub-title-2">Thank you, Josh!</p>
+                                </div>
+                            </div>
+                            <!-- SKILL -->
+                            <div class="tab-contents" id="skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0">
+                                <ul class="card-row">
+                                    <li class="card" style="--i:0">
+                                        <span class="card-year">Networking</span>
+                                        <h3 class="card-title">TCP/IP &amp; Subnetting</h3>
+                                        <p class="card-desc">IPv4/IPv6 addressing, CIDR and the OSI model</p>
+                                    </li>
+                                    <li class="card" style="--i:1">
+                                        <span class="card-year">Networking</span>
+                                        <h3 class="card-title">Switching &amp; Routing</h3>
+                                        <p class="card-desc">VLANs, trunking and static/dynamic routing basics</p>
+                                    </li>
+                                    <li class="card" style="--i:2">
+                                        <span class="card-year">Services</span>
+                                        <h3 class="card-title">DNS &amp; DHCP</h3>
+                                        <p class="card-desc">Name resolution, IP allocation and lease troubleshooting</p>
+                                    </li>
+                                    <li class="card" style="--i:3">
+                                        <span class="card-year">Troubleshooting</span>
+                                        <h3 class="card-title">Diagnostic Tools</h3>
+                                        <p class="card-desc">ping, traceroute, nslookup and Wireshark</p>
+                                    </li>
+                                    <li class="card" style="--i:4">
+                                        <span class="card-year">Security</span>
+                                        <h3 class="card-title">Firewalls &amp; VPNs</h3>
+                                        <p class="card-desc">Access rules, NAT and remote access fundamentals</p>
+                                    </li>
+                                    <li class="card" style="--i:5">
+                                        <span class="card-year">Voice</span>
+                                        <h3 class="card-title">SIP/VoIP</h3>
+                                        <p class="card-desc">Troubleshooting and administering systems</p>
+                                    </li>
+                                    <li class="card" style="--i:6">
+                                        <span class="card-year">Voice</span>
+                                        <h3 class="card-title">Number Porting &amp; Provisioning</h3>
+                                        <p class="card-desc">Telephony provisioning for clients and internal projects</p>
+                                    </li>
+                                    <li class="card" style="--i:7">
+                                        <span class="card-year">Support</span>
+                                        <h3 class="card-title">ServiceNow &amp; Incidents</h3>
+                                        <p class="card-desc">Incident and major incident management, triage and escalation</p>
+                                    </li>
+                                    <li class="card" style="--i:8">
+                                        <span class="card-year">Troubleshooting</span>
+                                        <h3 class="card-title">Root-Cause Analysis</h3>
+                                        <p class="card-desc">Hardware, software and infrastructure fault finding</p>
+                                    </li>
+                                    <li class="card" style="--i:9">
+                                        <span class="card-year">Systems</span>
+                                        <h3 class="card-title">Linux &amp; Scripting</h3>
+                                        <p class="card-desc">Linux-based systems and scripts to diagnose and fix data issues</p>
+                                    </li>
+                                    <li class="card" style="--i:10">
+                                        <span class="card-year">Support</span>
+                                        <h3 class="card-title">Communication &amp; Documentation</h3>
+                                        <p class="card-desc">Clear client updates, knowledge base articles and FAQs</p>
+                                    </li>
+                                    <li class="card" style="--i:11">
+                                        <span class="card-year">Languages</span>
+                                        <h3 class="card-title">English &amp; Welsh</h3>
+                                        <p class="card-desc">Fluent in both</p>
+                                    </li>
+                                    <li class="card" style="--i:12">
+                                        <span class="card-year">Development</span>
+                                        <h3 class="card-title">Web Development</h3>
+                                        <p class="card-desc">Building web pages with HTML and CSS</p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- EXPERIENCE -->
+                            <div class="tab-contents" id="experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="0">
+                                <ul class="card-row">
+                                    <li class="card card-current" style="--i:0">
+                                        <span class="card-badge">Now Showing</span>
+                                        <span class="card-year">2026 - Current</span>
+                                        <h3 class="card-title">Junior Network Support Engineer</h3>
+                                        <p class="card-desc">Supporting and troubleshooting network infrastructure</p>
+                                        <span class="card-progress" aria-hidden="true"><span></span></span>
+                                    </li>
+                                    <li class="card" style="--i:1">
+                                        <span class="card-year">agentOS · 2026</span>
+                                        <h3 class="card-title">Support Engineer</h3>
+                                        <p class="card-desc">CRM platform support, scripted data fixes and customer documentation</p>
+                                    </li>
+                                    <li class="card" style="--i:2">
+                                        <span class="card-year">Axima Lumina · 2025 - 2026</span>
+                                        <h3 class="card-title">Network &amp; AV Contractor</h3>
+                                        <p class="card-desc">Network, audio and visual setup for charity conferences, including streaming</p>
+                                    </li>
+                                    <li class="card" style="--i:3">
+                                        <span class="card-year">Sipcom · 2024 - 2025</span>
+                                        <h3 class="card-title">Unified Communications Engineer (Tier 1)</h3>
+                                        <p class="card-desc">SIP/VoIP/UC troubleshooting, ServiceNow incidents, number porting</p>
+                                    </li>
+                                    <li class="card" style="--i:4">
+                                        <span class="card-year">2023 - 2024</span>
+                                        <h3 class="card-title">Personal Projects</h3>
+                                        <p class="card-desc">Portfolio, ToDo List</p>
+                                    </li>
+                                    <li class="card" style="--i:5">
+                                        <span class="card-year">Chapter Arts Centre · 2021 - 2022</span>
+                                        <h3 class="card-title">IT Assistant</h3>
+                                        <p class="card-desc">Upgraded networking and conferencing kit; built a Linux digital signage system</p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- EDUCATION -->
+                            <div class="tab-contents" id="education" role="tabpanel" aria-labelledby="tab-education" tabindex="0">
+                                <ul class="card-row">
+                                    <li class="card card-current" style="--i:0">
+                                        <span class="card-badge">In Progress</span>
+                                        <span class="card-year">Working towards</span>
+                                        <h3 class="card-title">Fortinet NSE 4</h3>
+                                        <p class="card-desc">Network security professional - FortiGate firewalls</p>
+                                        <span class="card-progress" aria-hidden="true"><span></span></span>
+                                    </li>
+                                    <li class="card card-current" style="--i:1">
+                                        <span class="card-badge">In Progress</span>
+                                        <span class="card-year">Working towards</span>
+                                        <h3 class="card-title">CompTIA Network+</h3>
+                                        <p class="card-desc">Networking fundamentals, troubleshooting and security</p>
+                                        <span class="card-progress" aria-hidden="true"><span></span></span>
+                                    </li>
+                                    <li class="card" style="--i:2">
+                                        <span class="card-year">2023</span>
+                                        <h3 class="card-title">Responsive Web Design Certification</h3>
+                                        <p class="card-desc">freeCodeCamp</p>
+                                    </li>
+                                    <li class="card" style="--i:3">
+                                        <span class="card-year">2021 - 2023</span>
+                                        <h3 class="card-title">Azure Domain/Networking Course</h3>
+                                        <p class="card-desc">Microsoft</p>
+                                    </li>
+                                    <li class="card" style="--i:4">
+                                        <span class="card-year">2016 - 2018</span>
+                                        <h3 class="card-title">Extended Diploma in IT and Computing</h3>
+                                        <p class="card-desc">Cardiff and Vale College</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Accessible tabs: click, or use arrow keys / Home / End -->
+        <script>
+            const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+            function selectTab(tab, moveFocus = true){
+                tabs.forEach(t => {
+                    const selected = t === tab;
+                    t.classList.toggle('active-link', selected);
+                    t.setAttribute('aria-selected', selected);
+                    t.tabIndex = selected ? 0 : -1;
+                    document.getElementById(t.getAttribute('aria-controls'))
+                        .classList.toggle('active-tab', selected);
+                });
+                if (moveFocus) tab.focus();
+                updateRail();
             }
-            for(tabcontent of tabcontents){
-                tabcontent.classList.remove("active-tab")
+
+            // Hero buttons and side-rail links scroll down (via their #about-me link)
+            // and open the matching card
+            document.querySelectorAll('a[data-tab]').forEach(link =>
+                link.addEventListener('click', () =>
+                    selectTab(document.getElementById(link.dataset.tab), false))
+            );
+
+            // Side rail "Contact" jumps to the form and puts the cursor in the name field
+            document.querySelectorAll('a[data-rail="contact"]').forEach(link =>
+                link.addEventListener('click', () =>
+                    document.getElementById('cf-name').focus({ preventScroll: true }))
+            );
+
+            // Side rail highlight: "Home" while the banner fills most of the screen,
+            // otherwise whichever card is open
+            const railLinks = document.querySelectorAll('.side-rail .rail-link[data-tab], .side-rail .rail-link[data-rail="home"]');
+            const hero = document.getElementById('header');
+            function updateRail(){
+                const onHero = hero.getBoundingClientRect().bottom > window.innerHeight * 0.5;
+                const openTab = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+                railLinks.forEach(link => {
+                    const active = onHero
+                        ? link.dataset.rail === 'home'
+                        : link.dataset.tab === openTab.id;
+                    if (active) link.setAttribute('aria-current', 'true');
+                    else link.removeAttribute('aria-current');
+                });
             }
-            event.currentTarget.classList.add("active-link");
-            document.getElementById(tabname).classList.add("active-tab")
-        }
-    </script>
+            let railTick = false;
+            window.addEventListener('scroll', () => {
+                if (railTick) return;
+                railTick = true;
+                requestAnimationFrame(() => { updateRail(); railTick = false; });
+            }, { passive: true });
+            updateRail();
+            tabs.forEach((tab, i) => {
+                tab.addEventListener('click', () => selectTab(tab));
+                tab.addEventListener('keydown', e => {
+                    let next = null;
+                    if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+                    if (e.key === 'ArrowLeft')  next = tabs[(i - 1 + tabs.length) % tabs.length];
+                    if (e.key === 'Home') next = tabs[0];
+                    if (e.key === 'End')  next = tabs[tabs.length - 1];
+                    if (next){ e.preventDefault(); selectTab(next); }
+                });
+            });
+        </script>
+
+        <!-- Terminal contact form.
+             To connect it: replace YOUR_FORM_ID in the form's action="" above with your Formspree form ID.
+             Without JavaScript the form still posts normally to Formspree. -->
+        <script>
+            (() => {
+                const form = document.querySelector('.terminal-form');
+                if (!form) return;
+                const status = document.querySelector('.terminal-status');
+                const intro = document.getElementById('terminal-intro');
+                const submit = form.querySelector('.terminal-submit');
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+                // type out "./contact.sh" once, after the hero text has faded in
+                if (!reduceMotion){
+                    const cmd = intro.textContent;
+                    intro.textContent = '';
+                    intro.classList.add('typing');
+                    (async () => {
+                        await sleep(1300);
+                        for (const ch of cmd){
+                            intro.textContent += ch;
+                            await sleep(50 + Math.random() * 60);
+                        }
+                        await sleep(400);
+                        intro.classList.remove('typing');
+                    })();
+                }
+
+                function show(lines){
+                    status.textContent = '';
+                    lines.forEach(([cls, text]) => {
+                        const p = document.createElement('p');
+                        p.className = 'terminal-line ' + cls;
+                        p.textContent = text;
+                        status.appendChild(p);
+                    });
+                }
+
+                form.addEventListener('submit', async e => {
+                    e.preventDefault();
+
+                    if (form.action.includes('YOUR_FORM_ID')){
+                        show([['terminal-err', 'error: contact form isn\'t connected yet. Please use LinkedIn below.']]);
+                        return;
+                    }
+
+                    submit.disabled = true;
+                    show([['terminal-out', 'connecting to mail server...']]);
+
+                    try{
+                        const res = await fetch(form.action, {
+                            method: 'POST',
+                            body: new FormData(form),
+                            headers: { Accept: 'application/json' }
+                        });
+                        if (!res.ok) throw new Error(res.status);
+                        form.reset();
+                        show([
+                            ['terminal-out', 'connecting to mail server... done'],
+                            ['terminal-ok', '200 OK: message delivered. Thanks, I\'ll be in touch soon!']
+                        ]);
+                    } catch {
+                        show([['terminal-err', 'error: message couldn\'t be sent. Please try again, or reach me on LinkedIn.']]);
+                    } finally {
+                        submit.disabled = false;
+                    }
+                });
+            })();
+        </script>
+
+        <!-- Hero background: slowly drifting network nodes with data pulses -->
+        <script>
+            (() => {
+                const canvas = document.querySelector('.hero-network');
+                const hero = canvas.parentElement;
+                const ctx = canvas.getContext('2d');
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const LINK = 150;           // max distance (px) for two nodes to connect
+                let w, h, nodes = [], pulses = [], running = false, lastSpawn = 0, raf = 0;
+
+                // fade the diagram out behind the text (left) and towards the bottom edge
+                function fade(x, y){
+                    const narrow = w < 700;
+                    // faint behind the text column, full strength from the centre rightwards
+                    const fx = narrow ? 0.35 : Math.min(1, Math.max(0.15, (x / w - 0.2) / 0.3));
+                    const fy = Math.min(1, Math.max(0, (h - y) / (h * 0.35)));
+                    return fx * fy;
+                }
+
+                function resize(){
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    w = hero.clientWidth;
+                    h = hero.clientHeight;
+                    canvas.width = w * dpr;
+                    canvas.height = h * dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    const count = Math.min(70, Math.round((w * h) / 16000));
+                    nodes = Array.from({ length: count }, () => ({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        vx: (Math.random() - 0.5) * 0.25,
+                        vy: (Math.random() - 0.5) * 0.25,
+                        r: 1.5 + Math.random() * 1.5
+                    }));
+                    pulses = [];
+                    if (!running) draw(performance.now());
+                }
+
+                function spawnPulse(){
+                    const a = nodes[Math.floor(Math.random() * nodes.length)];
+                    const near = nodes.filter(n => n !== a && Math.hypot(n.x - a.x, n.y - a.y) < LINK);
+                    if (near.length) pulses.push({ a, b: near[Math.floor(Math.random() * near.length)], t: 0 });
+                }
+
+                function draw(now){
+                    ctx.clearRect(0, 0, w, h);
+
+                    // links
+                    for (let i = 0; i < nodes.length; i++){
+                        for (let j = i + 1; j < nodes.length; j++){
+                            const a = nodes[i], b = nodes[j];
+                            const d = Math.hypot(a.x - b.x, a.y - b.y);
+                            if (d < LINK){
+                                const alpha = (1 - d / LINK) * 0.45 * fade((a.x + b.x) / 2, (a.y + b.y) / 2);
+                                ctx.strokeStyle = `rgba(183, 148, 246, ${alpha})`;
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(a.x, a.y);
+                                ctx.lineTo(b.x, b.y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+
+                    // nodes
+                    for (const n of nodes){
+                        ctx.fillStyle = `rgba(183, 148, 246, ${0.9 * fade(n.x, n.y)})`;
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // data pulses travelling along links
+                    for (const p of pulses){
+                        const x = p.a.x + (p.b.x - p.a.x) * p.t;
+                        const y = p.a.y + (p.b.y - p.a.y) * p.t;
+                        ctx.fillStyle = `rgba(255, 255, 255, ${fade(x, y)})`;
+                        ctx.shadowColor = '#b794f6';
+                        ctx.shadowBlur = 8;
+                        ctx.beginPath();
+                        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+
+                    if (!running) return;
+
+                    // advance the simulation
+                    for (const n of nodes){
+                        n.x += n.vx; n.y += n.vy;
+                        if (n.x < 0 || n.x > w) n.vx *= -1;
+                        if (n.y < 0 || n.y > h) n.vy *= -1;
+                    }
+                    pulses.forEach(p => p.t += 0.015);
+                    pulses = pulses.filter(p => p.t < 1);
+                    if (now - lastSpawn > 350 && pulses.length < 12){
+                        spawnPulse();
+                        lastSpawn = now;
+                    }
+                    raf = requestAnimationFrame(draw);
+                }
+
+                function start(){
+                    if (running || reduceMotion) return;
+                    running = true;
+                    cancelAnimationFrame(raf);   // never run two loops at once
+                    raf = requestAnimationFrame(draw);
+                }
+
+                resize();
+                window.addEventListener('resize', resize);
+
+                // only animate while the banner is on screen
+                new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting) start();
+                    else running = false;
+                }).observe(hero);
+            })();
+        </script>
     </body>
 </html>
