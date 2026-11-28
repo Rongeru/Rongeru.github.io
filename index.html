@@ -2,14 +2,32 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Ranger Portfolio</title>
+        <title>Joshua Winter – Junior Network Support Engineer</title>
+        <meta name="description" content="Joshua Winter, a Junior Network Support Engineer in Wales with a background in SIP/VoIP, unified communications and support engineering.">
+        <meta name="theme-color" content="#121218">
+        <link rel="canonical" href="https://ronger.dev/">
+
+        <!-- browser tab / home-screen icons -->
+        <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+        <link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
+        <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+        <!-- link previews on LinkedIn, Teams, Slack, WhatsApp, X etc. (these need full URLs) -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://ronger.dev/">
+        <meta property="og:title" content="Joshua Winter – Junior Network Support Engineer">
+        <meta property="og:description" content="Networking, SIP/VoIP and support engineering, based in Wales.">
+        <meta property="og:image" content="https://ronger.dev/images/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Joshua Winter, Junior Network Support Engineer, over a purple network diagram">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
         <!-- bump ?v= whenever styles.css changes, so browsers fetch the new file instead of a cached one -->
-        <link rel="stylesheet" href="styles.css?v=2">
+        <link rel="stylesheet" href="styles.css?v=6">
         <script src="https://kit.fontawesome.com/dc36592efc.js" crossorigin="anonymous"></script>
     </head>
     <body>
@@ -39,10 +57,10 @@
                     <i class="fa-brands fa-github" aria-hidden="true"></i><span class="rail-label">GitHub <span class="visually-hidden">(opens in a new tab)</span></span></a></li>            </ul>
         </nav>
 
-        <header id="header" class="hero">
-            <!-- animated network diagram, drawn by the script at the bottom -->
-            <canvas class="hero-network" aria-hidden="true"></canvas>
+        <!-- animated network mesh behind the whole page, drawn by the script at the bottom -->
+        <canvas class="hero-network" aria-hidden="true"></canvas>
 
+        <header id="header" class="hero">
             <div class="hero-inner">
                 <img src="images/Ranger-logo-cropped.png" class="logo" alt="Ranger logo">
 
@@ -50,7 +68,7 @@
                 <div class="hero-content">
                     <span class="hero-badge">Now Showing</span>
                     <h1>Hi, I'm <span>Josh</span></h1>
-                    <p class="hero-role">Junior Network Support Engineer</p>
+                    <p class="hero-role">Joshua Winter <span class="hero-role-sep" aria-hidden="true">·</span> Junior Network Support Engineer</p>
                     <ul class="hero-meta" aria-label="Highlights">
                         <li>Wales</li>
                         <li>Networking</li>
@@ -103,6 +121,16 @@
                         </form>
 
                         <div class="terminal-status" role="status" aria-live="polite"></div>
+
+                        <!-- interactive command line (needs JavaScript, so it starts hidden) -->
+                        <div class="terminal-cli" hidden>
+                            <p class="terminal-line terminal-out terminal-hint">Or type <kbd>help</kbd> to explore.</p>
+                            <div class="cli-output" role="log" aria-live="polite"></div>
+                            <form class="cli-form" autocomplete="off">
+                                <span class="terminal-prompt" aria-hidden="true">$</span>
+                                <input id="cli-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command (type help for a list)">
+                            </form>
+                        </div>
                     </div>
                 </section>
                 </div>
@@ -305,6 +333,47 @@
             </section>
         </main>
 
+        <!-- Netflix-style "more info" panel for the cards (filled in by script) -->
+        <dialog class="card-modal" aria-labelledby="modal-title">
+            <div class="modal-inner">
+                <div class="modal-hero">
+                    <button type="button" class="modal-close" aria-label="Close">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                    <span class="hero-badge modal-badge" hidden></span>
+                    <p class="modal-meta"></p>
+                    <h2 id="modal-title"></h2>
+                    <p class="modal-lead"></p>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-points-wrap">
+                        <h3 class="modal-heading modal-points-heading"></h3>
+                        <ul class="modal-points"></ul>
+                    </div>
+                    <div class="modal-tags-wrap">
+                        <h3 class="modal-heading">Tags</h3>
+                        <ul class="modal-tags"></ul>
+                    </div>
+
+                    <!-- live subnet calculator, only shown on the TCP/IP & Subnetting card -->
+                    <div class="modal-tool" hidden>
+                        <h3 class="modal-heading">Try it: subnet calculator</h3>
+                        <label class="subnet-label" for="subnet-input">IP address / prefix</label>
+                        <input id="subnet-input" class="subnet-input" type="text" value="192.168.10.0/26"
+                               spellcheck="false" autocapitalize="off" inputmode="decimal"
+                               aria-describedby="subnet-help">
+                        <p id="subnet-help" class="subnet-help">e.g. 10.0.0.0/8, 172.16.5.20/20 or 192.168.1.130/25</p>
+                        <dl class="subnet-results" aria-live="polite"></dl>
+                    </div>
+                </div>
+                <div class="modal-nav">
+                    <button type="button" class="modal-prev"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous</button>
+                    <span class="modal-count" aria-live="polite"></span>
+                    <button type="button" class="modal-next">Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </dialog>
+
         <!-- Accessible tabs: click, or use arrow keys / Home / End -->
         <script>
             const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
@@ -441,42 +510,508 @@
             })();
         </script>
 
-        <!-- Hero background: slowly drifting network nodes with data pulses -->
+        <!-- Subnet calculator, shared by the TCP/IP card's panel and the terminal's "subnet" command -->
+        <script>
+            window.subnetCalc = function (text){
+                const m = String(text).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\s*\/\s*(\d{1,2})$/);
+                if (!m) return { error: 'Enter an address like 192.168.1.0/24' };
+                const octets = m.slice(1, 5).map(Number);
+                const prefix = Number(m[5]);
+                if (octets.some(o => o > 255)) return { error: 'Each part of the address must be 0–255' };
+                if (prefix > 32) return { error: 'The prefix must be between /0 and /32' };
+
+                const toInt = o => ((o[0] << 24) | (o[1] << 16) | (o[2] << 8) | o[3]) >>> 0;
+                const toIp = n => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+
+                const ip = toInt(octets);
+                const mask = prefix === 0 ? 0 : (0xFFFFFFFF << (32 - prefix)) >>> 0;
+                const network = (ip & mask) >>> 0;
+                const broadcast = (network | (~mask >>> 0)) >>> 0;
+
+                let first, last, usable;
+                if (prefix === 32){ first = last = network; usable = 1; }                 // single host
+                else if (prefix === 31){ first = network; last = broadcast; usable = 2; } // point-to-point link (RFC 3021)
+                else { first = network + 1; last = broadcast - 1; usable = 2 ** (32 - prefix) - 2; }
+
+                const [a, b] = octets;
+                const type =
+                    a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) ? 'Private (RFC 1918)' :
+                    a === 127 ? 'Loopback' :
+                    a === 169 && b === 254 ? 'Link-local (APIPA)' :
+                    a === 100 && b >= 64 && b <= 127 ? 'Carrier-grade NAT (RFC 6598)' :
+                    a >= 224 && a <= 239 ? 'Multicast' :
+                    a >= 240 ? 'Reserved' : 'Public';
+
+                return {
+                    rows: [
+                        ['Network', `${toIp(network)}/${prefix}`],
+                        ['Netmask', toIp(mask)],
+                        ['Wildcard', toIp(~mask >>> 0)],
+                        ['Broadcast', prefix >= 31 ? 'n/a' : toIp(broadcast)],
+                        ['Usable range', `${toIp(first)} – ${toIp(last)}`],
+                        ['Usable hosts', usable.toLocaleString('en-GB')],
+                        ['Address type', type]
+                    ]
+                };
+            };
+        </script>
+
+        <!-- Card "more info" panels.
+             The card itself supplies the badge, dates, title and summary; the extra detail
+             below is looked up by the card's title, so keep the titles here in sync. -->
+        <script>
+            (() => {
+                const DETAILS = {
+                    // ----- Skills -----
+                    'TCP/IP & Subnetting': {
+                        points: ['Used day to day in my Junior Network Support Engineer role',
+                                 'Studying it in depth for CompTIA Network+ and Fortinet NSE 4'],
+                        tags: ['IPv4', 'IPv6', 'CIDR', 'OSI model'],
+                        tool: 'subnet' },
+                    'Switching & Routing': {
+                        points: ['Supporting network infrastructure as a Junior Network Support Engineer',
+                                 'Covered in my CompTIA Network+ and Fortinet NSE 4 study'],
+                        tags: ['VLANs', 'Trunking', 'Static routing', 'Dynamic routing'] },
+                    'DNS & DHCP': {
+                        points: ['Troubleshooting name resolution and IP allocation issues in network support'],
+                        tags: ['DNS', 'DHCP', 'Leases'] },
+                    'Diagnostic Tools': {
+                        points: ['Network fault finding in my current role',
+                                 'Troubleshooting SIP/VoIP connectivity issues at Sipcom'],
+                        tags: ['ping', 'traceroute', 'nslookup', 'Wireshark'] },
+                    'Firewalls & VPNs': {
+                        points: ['Studying FortiGate firewalls for Fortinet NSE 4'],
+                        tags: ['Firewall policies', 'NAT', 'VPN'] },
+                    'SIP/VoIP': {
+                        points: ['Tier 1 investigation and troubleshooting of SIP, VoIP and UC issues at Sipcom',
+                                 'Gave channel partners and clients frequent, clear updates'],
+                        tags: ['SIP', 'VoIP', 'Unified Communications'] },
+                    'Number Porting & Provisioning': {
+                        points: ['Handled number porting and provisioning for internal projects at Sipcom'],
+                        tags: ['Porting', 'Provisioning', 'Telephony'] },
+                    'ServiceNow & Incidents': {
+                        points: ['Managed incidents, cases and alerts in ServiceNow at Sipcom',
+                                 'Used sound judgement on escalation and priority'],
+                        tags: ['ServiceNow', 'Major incident management', 'Service desk'] },
+                    'Root-Cause Analysis': {
+                        points: ['SIP/VoIP fault finding at Sipcom',
+                                 'Investigating data and configuration issues at agentOS',
+                                 'Hardware and software troubleshooting at Chapter Arts Centre'],
+                        tags: ['Troubleshooting', 'Hardware', 'Software', 'Infrastructure'] },
+                    'Linux & Scripting': {
+                        points: ['Built a Linux-based digital signage system at Chapter Arts Centre',
+                                 'Ran scripts to diagnose and correct customer data at agentOS'],
+                        tags: ['Linux', 'Scripting', 'Data fixes'] },
+                    'Communication & Documentation': {
+                        points: ['Wrote internal knowledge base articles at Sipcom',
+                                 'Produced support documentation for customers and the team at agentOS',
+                                 'Created an FAQ of quick fixes at Chapter Arts Centre'],
+                        tags: ['Knowledge base', 'Documentation', 'Customer service'] },
+                    'English & Welsh': {
+                        points: ['Fluent in both English and Welsh'],
+                        tags: ['English', 'Cymraeg'] },
+                    'Web Development': {
+                        points: ['Built this site by hand, including the network mesh, cards and terminal',
+                                 'freeCodeCamp Responsive Web Design certification'],
+                        tags: ['HTML', 'CSS', 'JavaScript', 'Accessibility'] },
+
+                    // ----- Experience -----
+                    'Junior Network Support Engineer': {
+                        points: ['Supporting and troubleshooting network infrastructure',
+                                 'Working towards Fortinet NSE 4 and CompTIA Network+ alongside the role'],
+                        tags: ['Networking', 'Troubleshooting', 'Infrastructure'] },
+                    'Support Engineer': {
+                        points: ['Resolved accounting-related queries, investigating data and configuration issues within the CRM platform',
+                                 'Delivered professional services support, guiding clients through setup and best-practice use',
+                                 'Ran scripts to diagnose and correct customer data issues efficiently and accurately',
+                                 'Produced and maintained clear support documentation for customers and the wider team'],
+                        tags: ['CRM', 'Scripting', 'Data fixes', 'Documentation', 'Professional services'] },
+                    'Network & AV Contractor': {
+                        points: ['Assisted with network, audio and visual setup for charity conferences, including streaming and AV connectivity',
+                                 'Managed audio equipment inventory, keeping track of stock and equipment for projects',
+                                 'Worked on a contract basis alongside a career break between permanent roles'],
+                        tags: ['Networking', 'AV', 'Streaming', 'Inventory'] },
+                    'Unified Communications Engineer (Tier 1)': {
+                        points: ['Led initial investigation and troubleshooting of SIP, VoIP and UC issues for channel partners and clients',
+                                 'Managed incidents, cases and alerts in ServiceNow, using sound judgement on escalation and priority',
+                                 'Handled number porting and provisioning for internal projects',
+                                 'Provided frequent, concise and clear updates to partners and clients',
+                                 'Authored internal Knowledge Base articles to speed up resolution for the team'],
+                        tags: ['SIP', 'VoIP', 'UC', 'ServiceNow', 'Number porting'] },
+                    'Personal Projects': {
+                        points: ['This portfolio: hand-built HTML, CSS and JavaScript, including the animated network mesh and terminal contact form',
+                                 'A ToDo list app'],
+                        tags: ['HTML', 'CSS', 'JavaScript'] },
+                    'IT Assistant': {
+                        points: ['Maintained and managed internal infrastructure essential to charity and site operations',
+                                 'Audited and upgraded networking and conferencing equipment, researching cost-effective solutions',
+                                 'Implemented a new Linux-based digital signage solution for advertising and site information',
+                                 'Created an FAQ document giving quick, simple fixes for common issues'],
+                        tags: ['Networking', 'Conferencing', 'Linux', 'Hardware'] },
+
+                    // ----- Education -----
+                    'Fortinet NSE 4': {
+                        points: ['FortiGate firewall policies and NAT',
+                                 'Site-to-site and remote access VPNs',
+                                 'Routing, security profiles and troubleshooting on FortiGate'],
+                        tags: ['Fortinet', 'FortiGate', 'Network security'] },
+                    'CompTIA Network+': {
+                        points: ['Networking concepts and infrastructure',
+                                 'Network operations and security',
+                                 'Network troubleshooting'],
+                        tags: ['CompTIA', 'Vendor-neutral', 'Networking'] },
+                    'Responsive Web Design Certification': {
+                        points: ['Semantic HTML and CSS',
+                                 'Flexbox, CSS Grid and responsive layouts',
+                                 'Accessibility basics'],
+                        tags: ['HTML', 'CSS', 'freeCodeCamp'] },
+                    'Azure Domain/Networking Course': {
+                        points: ['Microsoft course covering Azure domains and networking'],
+                        tags: ['Microsoft', 'Azure', 'Networking'] },
+                    'Extended Diploma in IT and Computing': {
+                        points: ['Two-year IT and computing course at Cardiff and Vale College, Cardiff Campus'],
+                        tags: ['IT', 'Computing'] }
+                };
+
+                const HEADINGS = {
+                    skills: 'Where I’ve used it',
+                    experience: 'What I did',
+                    education: 'What it covers'
+                };
+
+                const modal = document.querySelector('.card-modal');
+                if (!modal || typeof modal.showModal !== 'function') return;
+                const $ = sel => modal.querySelector(sel);
+                let row = [], index = 0, opener = null;
+
+                function fillList(ul, items){
+                    ul.textContent = '';
+                    items.forEach(text => {
+                        const li = document.createElement('li');
+                        li.textContent = text;
+                        ul.appendChild(li);
+                    });
+                }
+
+                function fill(){
+                    const card = row[index];
+                    const panel = card.closest('.tab-contents').id;
+                    const title = card.querySelector('.card-title').textContent.trim();
+                    const d = DETAILS[title] || {};
+                    const badge = card.querySelector('.card-badge');
+
+                    $('.modal-badge').hidden = !badge;
+                    if (badge) $('.modal-badge').textContent = badge.textContent;
+                    $('.modal-meta').textContent = card.querySelector('.card-year').textContent;
+                    $('#modal-title').textContent = title;
+                    $('.modal-lead').textContent = card.querySelector('.card-desc').textContent;
+                    $('.modal-points-heading').textContent = HEADINGS[panel] || 'Details';
+                    fillList($('.modal-points'), d.points || []);
+                    $('.modal-points-wrap').hidden = !(d.points || []).length;
+                    fillList($('.modal-tags'), d.tags || []);
+                    $('.modal-tags-wrap').hidden = !(d.tags || []).length;
+                    $('.modal-count').textContent = `${index + 1} / ${row.length}`;
+                    $('.modal-tool').hidden = d.tool !== 'subnet';
+                    if (d.tool === 'subnet') renderSubnet();
+
+                    // replay the content slide-in when stepping between cards
+                    const inner = $('.modal-inner');
+                    inner.classList.remove('swap');
+                    void inner.offsetWidth;
+                    inner.classList.add('swap');
+                }
+
+                // live subnet calculator inside the TCP/IP panel
+                const subnetInput = $('#subnet-input');
+                function renderSubnet(){
+                    const dl = $('.subnet-results');
+                    const result = window.subnetCalc(subnetInput.value);
+                    dl.textContent = '';
+                    subnetInput.setAttribute('aria-invalid', result.error ? 'true' : 'false');
+                    if (result.error){
+                        const dd = document.createElement('dd');
+                        dd.className = 'subnet-error';
+                        dd.textContent = result.error;
+                        dl.appendChild(dd);
+                        return;
+                    }
+                    result.rows.forEach(([label, value]) => {
+                        const dt = document.createElement('dt');
+                        const dd = document.createElement('dd');
+                        dt.textContent = label;
+                        dd.textContent = value;
+                        dl.append(dt, dd);
+                    });
+                }
+                subnetInput.addEventListener('input', renderSubnet);
+                // typing in the calculator shouldn't flip to the next card
+                subnetInput.addEventListener('keydown', e => e.stopPropagation());
+
+                function open(card, btn){
+                    row = Array.from(card.parentElement.querySelectorAll('.card'));
+                    index = row.indexOf(card);
+                    opener = btn;
+                    fill();
+                    modal.showModal();
+                }
+
+                // step through the row; wraps around at either end
+                function step(dir){
+                    index = (index + dir + row.length) % row.length;
+                    fill();
+                }
+
+                // give every card a "more info" button; clicking anywhere on the card works too
+                document.querySelectorAll('.tab-contents .card').forEach(card => {
+                    const title = card.querySelector('.card-title').textContent.trim();
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'card-open';
+                    btn.setAttribute('aria-haspopup', 'dialog');
+                    btn.setAttribute('aria-label', `More info: ${title}`);
+                    btn.innerHTML = '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+                    card.appendChild(btn);
+                    card.classList.add('card-clickable');
+                    card.addEventListener('click', () => open(card, btn));
+                });
+
+                $('.modal-close').addEventListener('click', () => modal.close());
+                $('.modal-prev').addEventListener('click', () => step(-1));
+                $('.modal-next').addEventListener('click', () => step(1));
+                modal.addEventListener('keydown', e => {
+                    if (e.key === 'ArrowLeft') step(-1);
+                    if (e.key === 'ArrowRight') step(1);
+                });
+                // clicking the dimmed backdrop (outside the panel) closes it
+                modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+                // send keyboard focus back to the card that opened it
+                modal.addEventListener('close', () => { if (opener) opener.focus(); });
+            })();
+        </script>
+
+        <!-- Terminal command line: help, whoami, skills, experience, certs, ping, contact, socials, clear -->
+        <script>
+            (() => {
+                const cli = document.querySelector('.terminal-cli');
+                if (!cli) return;
+                cli.hidden = false;
+
+                const out = cli.querySelector('.cli-output');
+                const form = cli.querySelector('.cli-form');
+                const input = cli.querySelector('#cli-input');
+                const history = [];
+                let historyPos = 0;
+                const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+                function print(text, cls = 'terminal-out'){
+                    const p = document.createElement('p');
+                    p.className = 'terminal-line ' + cls;
+                    p.textContent = text;
+                    out.appendChild(p);
+                    out.scrollTop = out.scrollHeight;
+                }
+
+                // read straight from the cards so this never goes out of date
+                function cardsIn(panelId){
+                    return Array.from(document.querySelectorAll(`#${panelId} .card`)).map(c => ({
+                        meta: c.querySelector('.card-year').textContent.trim(),
+                        title: c.querySelector('.card-title').textContent.trim()
+                    }));
+                }
+
+                function showCards(tabId){
+                    const tab = document.getElementById(tabId);
+                    if (tab && typeof selectTab === 'function') selectTab(tab, false);
+                    print('→ opened those cards below. Click one for more info.', 'terminal-hint');
+                }
+
+                const COMMANDS = {
+                    help(){
+                        [
+                            'help         show this list',
+                            'whoami       who is Josh?',
+                            'skills       list my skills',
+                            'experience   list my roles',
+                            'certs        education & certifications',
+                            'ping josh    check if I’m online',
+                            'subnet <ip>  e.g. subnet 192.168.1.0/26',
+                            'socials      LinkedIn & GitHub',
+                            'contact      jump to the message form',
+                            'clear        clear the screen'
+                        ].forEach(line => print(line));
+                    },
+                    whoami(){
+                        print('josh: Junior Network Support Engineer, based in Wales.');
+                        print('Background in SIP/VoIP, service desk and support engineering. Speaks English & Welsh.');
+                    },
+                    skills(){
+                        print(cardsIn('skills').map(c => c.title).join(' · '));
+                        showCards('tab-skills');
+                    },
+                    experience(){
+                        cardsIn('experience').forEach(c => print(`${c.meta.padEnd(30)} ${c.title}`));
+                        showCards('tab-experience');
+                    },
+                    certs(){
+                        cardsIn('education').forEach(c => print(`${c.meta.padEnd(18)} ${c.title}`));
+                        showCards('tab-education');
+                    },
+                    async ping(args){
+                        const host = args[0] || 'josh';
+                        if (host !== 'josh'){
+                            print(`ping: ${host}: try "ping josh" instead`, 'terminal-err');
+                            return;
+                        }
+                        print('PING josh (ronger.dev): 56 data bytes');
+                        for (let i = 1; i <= 3; i++){
+                            await sleep(500);
+                            print(`64 bytes from josh: icmp_seq=${i} ttl=64 time=${(8 + Math.random() * 6).toFixed(1)} ms`);
+                        }
+                        await sleep(300);
+                        print('3 packets transmitted, 3 received, 0% packet loss', 'terminal-ok');
+                        print('Josh is online and open to opportunities.', 'terminal-ok');
+                    },
+                    subnet(args){
+                        if (!args.length){
+                            print('usage: subnet 192.168.1.0/24', 'terminal-err');
+                            return;
+                        }
+                        const result = window.subnetCalc(args.join(''));
+                        if (result.error){
+                            print(`subnet: ${result.error}`, 'terminal-err');
+                            return;
+                        }
+                        result.rows.forEach(([label, value]) => print(`${label.padEnd(13)} ${value}`));
+                    },
+                    socials(){
+                        print('LinkedIn  linkedin.com/in/joshua-winter-26601121b');
+                        print('GitHub    github.com/Rongeru');
+                    },
+                    contact(){
+                        print('→ cursor moved to the message form above.', 'terminal-hint');
+                        document.getElementById('cf-name').focus();
+                    },
+                    clear(){
+                        out.textContent = '';
+                    },
+                    sudo(args){
+                        if (args.join(' ') === 'hire josh'){
+                            print('[sudo] password for recruiter: ********');
+                            print('Access granted. Send Josh a message with the form above!', 'terminal-ok');
+                        } else {
+                            print('sudo: nice try. Maybe "sudo hire josh"?', 'terminal-err');
+                        }
+                    }
+                };
+                COMMANDS.education = COMMANDS.certs;
+
+                form.addEventListener('submit', async e => {
+                    e.preventDefault();
+                    const raw = input.value.trim();
+                    input.value = '';
+                    if (!raw) return;
+
+                    history.push(raw);
+                    historyPos = history.length;
+                    print(`$ ${raw}`, 'terminal-echo');
+
+                    const [name, ...args] = raw.toLowerCase().split(/\s+/);
+                    const command = Object.prototype.hasOwnProperty.call(COMMANDS, name) ? COMMANDS[name] : null;
+                    if (!command){
+                        print(`command not found: ${name}. Type "help" for a list.`, 'terminal-err');
+                        return;
+                    }
+                    input.disabled = true;
+                    try { await command(args); }
+                    finally {
+                        input.disabled = false;
+                        // "contact" deliberately moves focus to the form; otherwise stay here
+                        if (name !== 'contact') input.focus();
+                    }
+                });
+
+                // up/down arrows step through previous commands
+                input.addEventListener('keydown', e => {
+                    if (e.key === 'ArrowUp' && historyPos > 0){
+                        e.preventDefault();
+                        input.value = history[--historyPos];
+                    } else if (e.key === 'ArrowDown'){
+                        e.preventDefault();
+                        historyPos = Math.min(history.length, historyPos + 1);
+                        input.value = history[historyPos] || '';
+                    }
+                });
+            })();
+        </script>
+
+        <!-- Hero background: drifting network mesh with data pulses that reacts to the mouse -->
         <script>
             (() => {
                 const canvas = document.querySelector('.hero-network');
-                const hero = canvas.parentElement;
                 const ctx = canvas.getContext('2d');
                 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const LINK = 150;           // max distance (px) for two nodes to connect
+                const LINK = 175;           // max distance (px) for two nodes to connect
+                const MOUSE_R = 200;        // mouse influence radius (px)
+                const mouse = { x: 0, y: 0, active: false };
                 let w, h, nodes = [], pulses = [], running = false, lastSpawn = 0, raf = 0;
 
-                // fade the diagram out behind the text (left) and towards the bottom edge
+                // the mesh now sits behind all the page content, so keep it at a
+                // steady strength that leaves text readable, softening towards the edges
                 function fade(x, y){
-                    const narrow = w < 700;
-                    // faint behind the text column, full strength from the centre rightwards
-                    const fx = narrow ? 0.35 : Math.min(1, Math.max(0.15, (x / w - 0.2) / 0.3));
-                    const fy = Math.min(1, Math.max(0, (h - y) / (h * 0.35)));
-                    return fx * fy;
+                    const dx = (x / w - 0.5) * 2, dy = (y / h - 0.5) * 2;   // -1..1 from centre
+                    const edge = Math.min(1, Math.hypot(dx * 0.8, dy));
+                    return (w < 700 ? 0.5 : 0.6) * (1 - edge * 0.45);
                 }
 
+                // 0..1: how close a point is to the mouse
+                function nearMouse(x, y){
+                    if (!mouse.active) return 0;
+                    const d = Math.hypot(x - mouse.x, y - mouse.y);
+                    return d < MOUSE_R ? 1 - d / MOUSE_R : 0;
+                }
+
+                let seededWidth = 0;
                 function resize(){
                     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    w = hero.clientWidth;
-                    h = hero.clientHeight;
+                    w = window.innerWidth;
+                    h = window.innerHeight;
                     canvas.width = w * dpr;
                     canvas.height = h * dpr;
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                    const count = Math.min(70, Math.round((w * h) / 16000));
-                    nodes = Array.from({ length: count }, () => ({
-                        x: Math.random() * w,
-                        y: Math.random() * h,
-                        vx: (Math.random() - 0.5) * 0.25,
-                        vy: (Math.random() - 0.5) * 0.25,
-                        r: 1.5 + Math.random() * 1.5
-                    }));
+                    // phones resize the viewport height when the address bar slides in/out
+                    // while scrolling; only re-scatter the nodes when the width changes
+                    if (w === seededWidth && nodes.length){
+                        nodes.forEach(n => { n.y = Math.min(n.y, h); });
+                        if (!running) draw(performance.now());
+                        return;
+                    }
+                    seededWidth = w;
+                    const count = Math.min(130, Math.round((w * h) / 9000));
+                    nodes = Array.from({ length: count }, () => {
+                        const bvx = (Math.random() - 0.5) * 0.4;
+                        const bvy = (Math.random() - 0.5) * 0.4;
+                        return {
+                            x: Math.random() * w,
+                            y: Math.random() * h,
+                            vx: bvx, vy: bvy,
+                            bvx, bvy,           // resting drift speed to ease back to
+                            r: 1.6 + Math.random() * 1.8
+                        };
+                    });
                     pulses = [];
                     if (!running) draw(performance.now());
+                }
+
+                // track the mouse (or finger) anywhere on the page; the canvas covers
+                // the viewport, so screen coordinates map straight onto it
+                if (!reduceMotion){
+                    window.addEventListener('pointermove', e => {
+                        mouse.x = e.clientX;
+                        mouse.y = e.clientY;
+                        mouse.active = true;
+                    }, { passive: true });
+                    document.documentElement.addEventListener('pointerleave', () => { mouse.active = false; });
+                    window.addEventListener('blur', () => { mouse.active = false; });
                 }
 
                 function spawnPulse(){
@@ -494,9 +1029,11 @@
                             const a = nodes[i], b = nodes[j];
                             const d = Math.hypot(a.x - b.x, a.y - b.y);
                             if (d < LINK){
-                                const alpha = (1 - d / LINK) * 0.45 * fade((a.x + b.x) / 2, (a.y + b.y) / 2);
-                                ctx.strokeStyle = `rgba(183, 148, 246, ${alpha})`;
-                                ctx.lineWidth = 1;
+                                const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+                                const glow = nearMouse(mx, my);
+                                const alpha = (1 - d / LINK) * (0.7 * fade(mx, my) + 0.5 * glow);
+                                ctx.strokeStyle = `rgba(183, 148, 246, ${Math.min(alpha, 1)})`;
+                                ctx.lineWidth = 1 + glow;
                                 ctx.beginPath();
                                 ctx.moveTo(a.x, a.y);
                                 ctx.lineTo(b.x, b.y);
@@ -505,11 +1042,26 @@
                         }
                     }
 
-                    // nodes
+                    // the cursor acts as a node too: link it to everything nearby
+                    if (mouse.active){
+                        for (const n of nodes){
+                            const glow = nearMouse(n.x, n.y);
+                            if (!glow) continue;
+                            ctx.strokeStyle = `rgba(214, 196, 250, ${0.75 * glow})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(mouse.x, mouse.y);
+                            ctx.lineTo(n.x, n.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    // nodes (brighter and bigger near the cursor)
                     for (const n of nodes){
-                        ctx.fillStyle = `rgba(183, 148, 246, ${0.9 * fade(n.x, n.y)})`;
+                        const glow = nearMouse(n.x, n.y);
+                        ctx.fillStyle = `rgba(183, 148, 246, ${Math.min(1, fade(n.x, n.y) + glow)})`;
                         ctx.beginPath();
-                        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                        ctx.arc(n.x, n.y, n.r + glow * 1.5, 0, Math.PI * 2);
                         ctx.fill();
                     }
 
@@ -517,11 +1069,11 @@
                     for (const p of pulses){
                         const x = p.a.x + (p.b.x - p.a.x) * p.t;
                         const y = p.a.y + (p.b.y - p.a.y) * p.t;
-                        ctx.fillStyle = `rgba(255, 255, 255, ${fade(x, y)})`;
+                        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, fade(x, y) + 0.2)})`;
                         ctx.shadowColor = '#b794f6';
-                        ctx.shadowBlur = 8;
+                        ctx.shadowBlur = 12;
                         ctx.beginPath();
-                        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+                        ctx.arc(x, y, 2.6, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.shadowBlur = 0;
                     }
@@ -530,13 +1082,27 @@
 
                     // advance the simulation
                     for (const n of nodes){
+                        // nodes near the cursor get gently pushed away from it
+                        const glow = nearMouse(n.x, n.y);
+                        if (glow){
+                            const dx = n.x - mouse.x, dy = n.y - mouse.y;
+                            const d = Math.hypot(dx, dy) || 1;
+                            n.vx += (dx / d) * glow * 0.35;
+                            n.vy += (dy / d) * glow * 0.35;
+                        }
+                        // then ease back to their normal slow drift
+                        n.vx += (n.bvx - n.vx) * 0.04;
+                        n.vy += (n.bvy - n.vy) * 0.04;
+
                         n.x += n.vx; n.y += n.vy;
-                        if (n.x < 0 || n.x > w) n.vx *= -1;
-                        if (n.y < 0 || n.y > h) n.vy *= -1;
+                        if (n.x < 0){ n.x = 0; n.vx = Math.abs(n.vx); n.bvx = Math.abs(n.bvx); }
+                        if (n.x > w){ n.x = w; n.vx = -Math.abs(n.vx); n.bvx = -Math.abs(n.bvx); }
+                        if (n.y < 0){ n.y = 0; n.vy = Math.abs(n.vy); n.bvy = Math.abs(n.bvy); }
+                        if (n.y > h){ n.y = h; n.vy = -Math.abs(n.vy); n.bvy = -Math.abs(n.bvy); }
                     }
-                    pulses.forEach(p => p.t += 0.015);
+                    pulses.forEach(p => p.t += 0.018);
                     pulses = pulses.filter(p => p.t < 1);
-                    if (now - lastSpawn > 350 && pulses.length < 12){
+                    if (now - lastSpawn > 180 && pulses.length < 24){
                         spawnPulse();
                         lastSpawn = now;
                     }
@@ -553,12 +1119,21 @@
                 resize();
                 window.addEventListener('resize', resize);
 
-                // only animate while the banner is on screen
-                new IntersectionObserver(([entry]) => {
-                    if (entry.isIntersecting) start();
-                    else running = false;
-                }).observe(hero);
+                // the mesh is always on screen now; just pause while the tab is hidden
+                start();
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) running = false;
+                    else start();
+                });
             })();
         </script>
+
+        <!-- Visitor stats (GoatCounter: free, no cookies, no consent banner needed).
+             To turn on: sign up at goatcounter.com, pick a code (e.g. "rongeru"),
+             put it in place of YOUR-CODE below, then delete the two comment lines around the script. -->
+        <!--
+        <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count"
+                async src="//gc.zgo.at/count.js"></script>
+        -->
     </body>
 </html>

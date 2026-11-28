@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Page not found – Joshua Winter</title>
+        <meta name="robots" content="noindex">
+        <meta name="theme-color" content="#121218">
+        <!-- absolute paths: this page can be shown at any broken URL, at any depth -->
+        <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+        <link rel="stylesheet" href="/styles.css?v=6">
+        <script src="https://kit.fontawesome.com/dc36592efc.js" crossorigin="anonymous"></script>
+        <style>
+            .notfound{
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                padding: 32px var(--gutter);
+                text-align: center;
+            }
+            .notfound h1{
+                font-size: clamp(2.25rem, 7vw, 3.5rem);
+                line-height: 1.1;
+            }
+            .notfound h1 span{
+                color: var(--accent);
+            }
+            .notfound .hero-terminal{
+                max-width: 36rem;
+                text-align: left;
+                animation-delay: 0.2s;
+            }
+            .notfound .terminal-line{
+                white-space: pre-wrap;
+                word-break: break-all;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="notfound">
+            <h1><span>404</span>: Destination host unreachable</h1>
+
+            <div class="hero-terminal" aria-label="Terminal output">
+                <div class="terminal-bar" aria-hidden="true">
+                    <span class="terminal-dot"></span>
+                    <span class="terminal-dot"></span>
+                    <span class="terminal-dot"></span>
+                    <span class="terminal-title">josh@ranger: ~</span>
+                </div>
+                <div class="terminal-body">
+                    <p class="terminal-line"><span class="terminal-prompt">$ </span><span class="terminal-cmd" id="cmd">ping ronger.dev/this-page</span></p>
+                    <p class="terminal-line terminal-out">Request timeout for icmp_seq 1</p>
+                    <p class="terminal-line terminal-out">Request timeout for icmp_seq 2</p>
+                    <p class="terminal-line terminal-out">Request timeout for icmp_seq 3</p>
+                    <p class="terminal-line terminal-err">3 packets transmitted, 0 received, 100% packet loss</p>
+                    <p class="terminal-line terminal-ok">Hint: this page doesn't exist, but the homepage does.</p>
+                </div>
+            </div>
+
+            <a href="/" class="hero-btn hero-btn-primary">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>Back to the homepage
+            </a>
+        </main>
+
+        <script>
+            // show the address the visitor actually tried
+            const cmd = document.getElementById('cmd');
+            cmd.textContent = 'ping ' + location.host + location.pathname;
+        </script>
+    </body>
+</html>

@@ -37,14 +37,34 @@ body{
     font-size: 1.125rem;
     line-height: 1.6;
     color: var(--text);
+    /* near-black with two soft glows: purple behind the banner (top right),
+       a dimmer blue-violet lower down for depth. Pure CSS, nothing to download. */
     background-color: var(--bg);
-    /* dark overlay keeps text readable no matter what the photo looks like */
     background-image:
-        linear-gradient(rgba(18, 18, 24, 0.85), rgba(18, 18, 24, 0.85)),
-        url(images/background.jpg);
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+        radial-gradient(ellipse 55vw 520px at 82% 0%, rgba(124, 58, 237, 0.30), transparent 70%),
+        radial-gradient(ellipse 45vw 480px at 0% 720px, rgba(79, 70, 229, 0.16), transparent 70%);
+    background-repeat: no-repeat;
+}
+
+/* cinema-style vignette: edges slightly darker, pulls the eye to the centre */
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* very faint film grain so the gradients never look flat or banded */
+body::after{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 p{
@@ -69,6 +89,11 @@ button:focus-visible{
         transition: none !important;
         animation: none !important;
     }
+}
+
+/* make the hidden attribute win over any display rule (badges, panels, etc.) */
+[hidden]{
+    display: none !important;
 }
 
 .visually-hidden{
@@ -214,11 +239,14 @@ button:focus-visible{
     display: flex;
 }
 
+/* mesh canvas: fixed behind the entire page, stays put while content scrolls */
 .hero-network{
-    position: absolute;
+    position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
 }
 
 .hero-inner{
@@ -421,6 +449,65 @@ button:focus-visible{
     50%{ opacity: 0; }
 }
 
+/* ---------- Terminal command line ---------- */
+
+.terminal-cli{
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed rgba(183, 148, 246, 0.25);
+}
+
+.terminal-hint kbd{
+    font: inherit;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.cli-output{
+    max-height: 12.5em;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--button) transparent;
+}
+.cli-output:not(:empty){
+    margin: 0.5rem 0;
+}
+.cli-output .terminal-line{
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.terminal-echo{
+    color: var(--text);
+}
+.terminal-hint{
+    color: var(--accent);
+}
+
+.cli-form{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+.cli-form input{
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    color: var(--text);
+    caret-color: var(--accent);
+    background: transparent;
+    border: none;
+    padding: 0.2rem 0;
+}
+.cli-form input:focus{
+    outline: none;
+}
+.cli-form:focus-within{
+    box-shadow: 0 2px 0 0 var(--focus);
+}
+
 /* narrower screens: the contact terminal drops below the hero text */
 @media (max-width: 1100px){
     .hero-body{
@@ -501,6 +588,11 @@ button:focus-visible{
     font-weight: 700;
     margin: 0 0 0.75rem;
     max-width: none;
+}
+
+.hero-role-sep{
+    color: var(--accent);
+    padding: 0 0.35rem;
 }
 
 .hero-meta{
@@ -896,6 +988,280 @@ button:focus-visible{
 
 @keyframes progress-fill{
     from{ width: 0; }
+}
+
+/* ---------- Card "more info" button ---------- */
+
+.tab-contents .card-row li.card-clickable{
+    cursor: pointer;
+}
+
+.card-open{
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    background: rgba(18, 18, 24, 0.6);
+    color: var(--text);
+    font-size: 0.8rem;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+/* shown on hover and keyboard focus; always shown on touch screens */
+.card:hover .card-open,
+.card-open:focus-visible{
+    opacity: 1;
+    transform: none;
+}
+.card-open:hover{
+    border-color: var(--accent);
+}
+@media (hover: none){
+    .card-open{
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- More-info panel (dialog) ---------- */
+
+.card-modal{
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    width: min(40rem, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(183, 148, 246, 0.25);
+}
+.card-modal[open]{
+    animation: modal-in 0.35s cubic-bezier(.2,.8,.2,1);
+}
+.card-modal::backdrop{
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+}
+
+@keyframes modal-in{
+    from{ opacity: 0; transform: scale(0.92) translateY(20px); }
+    to{   opacity: 1; transform: none; }
+}
+
+.modal-inner.swap .modal-hero > :not(.modal-close),
+.modal-inner.swap .modal-body{
+    animation: hero-in 0.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.modal-hero{
+    position: relative;
+    padding: 2rem 2rem 1.5rem;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(124, 58, 237, 0.55), transparent 65%),
+        linear-gradient(160deg, rgba(109, 40, 217, 0.35), transparent 70%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.modal-close{
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: none;
+    background: rgba(18, 18, 24, 0.75);
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.modal-close:hover{
+    background: rgba(18, 18, 24, 0.95);
+}
+
+.modal-badge{
+    margin-bottom: 0.5rem;
+}
+
+.modal-meta{
+    margin: 0;
+    max-width: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+#modal-title{
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    line-height: 1.15;
+    margin: 0.3rem 2.5rem 0.6rem 0;     /* keep clear of the close button */
+}
+
+.modal-lead{
+    margin: 0;
+    max-width: none;
+    color: var(--text);
+}
+
+.modal-body{
+    padding: 1.5rem 2rem;
+}
+
+.modal-heading{
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+}
+
+.modal-points{
+    padding-left: 1.2rem;
+    margin-bottom: 1.4rem;
+}
+.modal-points li{
+    margin-bottom: 0.45rem;
+    line-height: 1.5;
+}
+.modal-points li::marker{
+    color: var(--accent);
+}
+
+.modal-tags{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+.modal-tags li{
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(183, 148, 246, 0.12);
+    border: 1px solid rgba(183, 148, 246, 0.3);
+}
+
+/* ---------- Subnet calculator (inside the TCP/IP panel) ---------- */
+
+.modal-tool{
+    margin-top: 1.6rem;
+    padding: 1.1rem 1.2rem 1.2rem;
+    border-radius: 10px;
+    background: rgba(13, 13, 18, 0.7);
+    border: 1px solid rgba(183, 148, 246, 0.25);
+    font-family: 'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, monospace;
+}
+
+.subnet-label{
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.subnet-input{
+    width: 100%;
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--text);
+    caret-color: var(--accent);
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    border-bottom: 2px solid rgba(183, 148, 246, 0.45);
+    border-radius: 4px 4px 0 0;
+    padding: 0.5rem 0.65rem;
+}
+.subnet-input:focus{
+    outline: none;
+    border-bottom-color: var(--accent);
+    background: rgba(183, 148, 246, 0.08);
+}
+.subnet-input:focus-visible{
+    box-shadow: 0 2px 0 0 var(--focus);
+}
+.subnet-input[aria-invalid="true"]{
+    border-bottom-color: #fca5a5;
+}
+
+.subnet-help{
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0.4rem 0 0.9rem;
+    max-width: none;
+}
+
+.subnet-results{
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1.2rem;
+    font-size: 0.92rem;
+}
+.subnet-results dt{
+    color: var(--accent);
+    font-weight: 700;
+}
+.subnet-results dd{
+    color: var(--text);
+    word-break: break-all;
+}
+.subnet-results .subnet-error{
+    grid-column: 1 / -1;
+    color: #fca5a5;
+}
+
+.modal-nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 2rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.modal-prev,
+.modal-next{
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.modal-prev:hover,
+.modal-next:hover{
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.modal-count{
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 480px){
+    .modal-hero, .modal-body, .modal-nav{
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
 }
 
 .tab-contents .card-row li.card-current:not(:hover){
