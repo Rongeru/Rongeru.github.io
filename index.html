@@ -950,7 +950,7 @@
                 const canvas = document.querySelector('.hero-network');
                 const ctx = canvas.getContext('2d');
                 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const LINK = 175;           // max distance (px) for two nodes to connect
+                const LINK = 185;           // max distance (px) for two nodes to connect
                 const MOUSE_R = 200;        // mouse influence radius (px)
                 const mouse = { x: 0, y: 0, active: false };
                 let w, h, nodes = [], pulses = [], running = false, lastSpawn = 0, raf = 0;
@@ -960,7 +960,7 @@
                 function fade(x, y){
                     const dx = (x / w - 0.5) * 2, dy = (y / h - 0.5) * 2;   // -1..1 from centre
                     const edge = Math.min(1, Math.hypot(dx * 0.8, dy));
-                    return (w < 700 ? 0.5 : 0.6) * (1 - edge * 0.45);
+                    return (w < 700 ? 0.58 : 0.7) * (1 - edge * 0.4);
                 }
 
                 // 0..1: how close a point is to the mouse
@@ -986,7 +986,7 @@
                         return;
                     }
                     seededWidth = w;
-                    const count = Math.min(130, Math.round((w * h) / 9000));
+                    const count = Math.min(160, Math.round((w * h) / 7500));
                     nodes = Array.from({ length: count }, () => {
                         const bvx = (Math.random() - 0.5) * 0.4;
                         const bvy = (Math.random() - 0.5) * 0.4;
